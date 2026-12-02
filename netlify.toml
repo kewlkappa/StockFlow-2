@@ -4,7 +4,7 @@
   command = "npm run build"
 
 [build.environment]
-  NODE_VERSION = "22.12.0"
+  NODE_VERSION = "22"
 
 [functions]
   directory = "netlify/functions"
@@ -17,24 +17,6 @@
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     X-Robots-Tag = "noindex, nofollow"
-
-[[redirects]]
-  from = "/.netlify/functions/*"
-  to = "/.netlify/functions/:splat"
-  status = 200
-  force = false
-
-[[redirects]]
-  from = "/privacy.html"
-  to = "/privacy.html"
-  status = 200
-  force = false
-
-[[redirects]]
-  from = "/ebay-declined.html"
-  to = "/ebay-declined.html"
-  status = 200
-  force = false
 
 [[redirects]]
   from = "/*"
