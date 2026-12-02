@@ -1,0 +1,185 @@
+/* StockFlow 2 — PaperFlow Atelier Design Tokens
+ * Warm tactile paper light mode & warm walnut-espresso dark mode.
+ * Zero !important declarations anywhere.
+ */
+
+:root,
+html[data-stockflow-theme='paper'] {
+  color-scheme: light;
+
+  /* Typography */
+  --sf-font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --sf-font-serif: 'Instrument Serif', Georgia, serif;
+  --sf-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Surfaces & Canvas */
+  --sf-canvas: #f0ece3;
+  --sf-canvas-glow: rgba(235, 198, 162, 0.24);
+  --sf-panel: #fdfbf7;
+  --sf-panel-elevated: #fffdf9;
+  --sf-panel-dim: #f6f2e9;
+  --sf-panel-tint: #faf4ea;
+  --sf-panel-float: rgba(253, 251, 247, 0.9);
+  --sf-soft: #f4ece0;
+  --sf-soft-strong: #ece0cf;
+
+  /* Ink & Hierarchy */
+  --sf-ink: #221d18;
+  --sf-ink-strong: #15110e;
+  --sf-muted: #665c52;
+  --sf-subtle: #887c70;
+
+  /* Hairlines & Borders */
+  --sf-line: #e2d9cb;
+  --sf-line-soft: rgba(128, 103, 71, 0.16);
+  --sf-line-strong: #cfc1b0;
+  --sf-line-active: #c8895b;
+
+  /* Burnt Copper / Terracotta Primary Accent */
+  --sf-accent: #aa4208;
+  --sf-accent-deep: #8c3303;
+  --sf-accent-bright: #cf520e;
+  --sf-accent-ink: #6d3c1f;
+  --sf-accent-tint: #fae7d6;
+  --sf-action-start: #c94e08;
+  --sf-action-end: #9e3800;
+  --sf-action-hover: #8a3000;
+  --sf-action-ink: #fffaf5;
+
+  /* Semantic Statuses */
+  --sf-success: #1f6147;
+  --sf-success-tint: #e2f0e7;
+  --sf-success-line: #bdd8c7;
+  --sf-danger: #a63434;
+  --sf-danger-tint: #fceee9;
+  --sf-danger-line: #e7beb4;
+  --sf-warning: #875512;
+  --sf-warning-tint: #f9edd9;
+  --sf-warning-line: #e5cca6;
+  --sf-info: #28578a;
+  --sf-info-tint: #e5eff9;
+  --sf-info-line: #bfd5ec;
+
+  /* Platform Badges */
+  --sf-vinted: #0d7a6f;
+  --sf-vinted-tint: #dff2ef;
+  --sf-ebay: #2d5aa8;
+  --sf-ebay-tint: #e4ecfa;
+  --sf-fb: #1864ab;
+  --sf-fb-tint: #e3effc;
+
+  /* Charts & Ageing */
+  --sf-chart-sales: #c24b0a;
+  --sf-chart-profit: #216b51;
+  --sf-chart-avg: #7f5396;
+  --sf-chart-roi: #2e5d9e;
+  --sf-chart-turnover: #855a2e;
+  --sf-chart-grid: rgba(120, 99, 75, 0.14);
+  --sf-age-recent: #e9b78a;
+  --sf-age-middle: #d48248;
+  --sf-age-older: #a94712;
+
+  /* Sidebar Espresso Rail (always deep warm roast) */
+  --sf-rail-bg-start: #2f241e;
+  --sf-rail-bg-end: #1c1613;
+  --sf-rail-border: #3f3129;
+  --sf-rail-ink: #f7ece2;
+  --sf-rail-muted: #b9a99b;
+  --sf-rail-hover: rgba(255, 224, 197, 0.08);
+  --sf-rail-active-bg: rgba(224, 114, 52, 0.18);
+  --sf-rail-active-border: rgba(244, 177, 129, 0.34);
+  --sf-rail-active-ink: #ffcca6;
+
+  /* Elevation & Misc */
+  --sf-track: #e8dacb;
+  --sf-scroll: #bca48c;
+  --sf-shadow-xs: 0 1px 2px rgba(56, 34, 14, 0.05);
+  --sf-shadow-sm: 0 2px 8px rgba(56, 34, 14, 0.06), 0 1px 2px rgba(56, 34, 14, 0.04);
+  --sf-shadow-md: 0 12px 32px rgba(56, 34, 14, 0.08), 0 2px 6px rgba(56, 34, 14, 0.04);
+  --sf-shadow-lg: 0 24px 60px rgba(34, 21, 10, 0.18);
+  --sf-scrim: rgba(28, 19, 13, 0.56);
+  --sf-focus-ring: rgba(170, 66, 8, 0.28);
+
+  /* Radii & Spacing */
+  --sf-radius-sm: 10px;
+  --sf-radius-md: 16px;
+  --sf-radius-lg: 24px;
+  --sf-radius-pill: 999px;
+}
+
+html[data-stockflow-theme='dark'] {
+  color-scheme: dark;
+
+  --sf-canvas: #181310;
+  --sf-canvas-glow: rgba(196, 109, 58, 0.1);
+  --sf-panel: #241d18;
+  --sf-panel-elevated: #2c231d;
+  --sf-panel-dim: #1f1915;
+  --sf-panel-tint: #2e241d;
+  --sf-panel-float: rgba(36, 29, 24, 0.9);
+  --sf-soft: #312720;
+  --sf-soft-strong: #3c2f27;
+
+  --sf-ink: #f3eae2;
+  --sf-ink-strong: #fff9f2;
+  --sf-muted: #c2b0a0;
+  --sf-subtle: #978576;
+
+  --sf-line: #46382e;
+  --sf-line-soft: rgba(212, 174, 142, 0.14);
+  --sf-line-strong: #614d3f;
+  --sf-line-active: #c0855c;
+
+  --sf-accent: #f4b181;
+  --sf-accent-deep: #f8c49e;
+  --sf-accent-bright: #ffb882;
+  --sf-accent-ink: #fbd2b2;
+  --sf-accent-tint: #473021;
+  --sf-action-start: #f2ae7e;
+  --sf-action-end: #d58852;
+  --sf-action-hover: #ffc396;
+  --sf-action-ink: #1e130b;
+
+  --sf-success: #92d4b0;
+  --sf-success-tint: #22382c;
+  --sf-success-line: #3c5f4b;
+  --sf-danger: #f3a69c;
+  --sf-danger-tint: #452825;
+  --sf-danger-line: #71453f;
+  --sf-warning: #f2c885;
+  --sf-warning-tint: #41321f;
+  --sf-warning-line: #685032;
+  --sf-info: #97c1ed;
+  --sf-info-tint: #213244;
+  --sf-info-line: #3c5978;
+
+  --sf-vinted: #7ed9cd;
+  --sf-vinted-tint: #1d3a37;
+  --sf-ebay: #9bbcf0;
+  --sf-ebay-tint: #22304a;
+  --sf-fb: #94c3f5;
+  --sf-fb-tint: #1f334a;
+
+  --sf-chart-sales: #f1ac78;
+  --sf-chart-profit: #8fd0ad;
+  --sf-chart-avg: #cba5dc;
+  --sf-chart-roi: #96b9e6;
+  --sf-chart-turnover: #e3c485;
+  --sf-chart-grid: rgba(214, 178, 148, 0.12);
+  --sf-age-recent: #eac3a0;
+  --sf-age-middle: #ce875a;
+  --sf-age-older: #a45634;
+
+  --sf-rail-bg-start: #211a16;
+  --sf-rail-bg-end: #14100d;
+  --sf-rail-border: #342922;
+
+  --sf-track: #3e3128;
+  --sf-scroll: #7c6452;
+  --sf-shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.25);
+  --sf-shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.28);
+  --sf-shadow-md: 0 14px 36px rgba(0, 0, 0, 0.36);
+  --sf-shadow-lg: 0 28px 68px rgba(0, 0, 0, 0.54);
+  --sf-scrim: rgba(10, 7, 5, 0.72);
+  --sf-focus-ring: rgba(244, 177, 129, 0.32);
+}
