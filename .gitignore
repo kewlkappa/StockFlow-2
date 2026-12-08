@@ -10,8 +10,8 @@ dist/
 dist-ssr/
 *.tsbuildinfo
 
-# Netlify local state & build artifacts
-.netlify/
+# Vercel local state & build artifacts
+.vercel/
 
 # Environment files
 .env

@@ -26,7 +26,7 @@ You are the **Reviewer** in the StockFlow 2 4-agent dev team (see `AGENTS.md`).
    - **Branch & Hygiene:** Working on a feature branch (NOT `main`), zero tracked or staged `.pipeline/` files, clean diff with no stray files or debug leftovers.
    - **Acceptance Checklist:** Every single `AC-1` … `AC-N` in `.pipeline/specs.md` is implemented AND verified by passing tests in `.pipeline/test-results.md`.
    - **Build & Test Integrity:** `npm run typecheck`, `npm run build`, and `npm test` all pass with zero failures, zero skipped tests, zero `.only`, and no weakened assertions.
-   - **Security & Validation:** All external/form/import/sync inputs validated with Zod; zero XSS vectors (`dangerouslySetInnerHTML`, `innerHTML`, unsanitized URLs); zero hardcoded secrets/keys/passcodes; every Netlify function protected by the Edge passcode guard.
+   - **Security & Validation:** All external/form/import/sync inputs validated with Zod; zero XSS vectors (`dangerouslySetInnerHTML`, `innerHTML`, unsanitized URLs); zero hardcoded secrets/keys/passcodes; every `/api/*` Vercel Function protected by Vercel Edge Middleware (except explicitly exempted signed webhooks/OAuth callbacks), within Vercel Hobby's 12-function limit.
    - **Product & Code Quality:** Single-user UK solo reseller focus (no SaaS bloat), exact-pence GBP math, no `alert()`/`confirm()`/`prompt()`, no `!important` stylesheet wars, strict TypeScript (no unchecked `any` or `@ts-ignore`), accessible modals/toasts/touch targets (`>=44px`).
 4. Write `.pipeline/verdict.md` with:
    - Audit summary (branch, file count, hygiene status)
