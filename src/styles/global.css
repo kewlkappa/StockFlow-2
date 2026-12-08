@@ -1,0 +1,295 @@
+@import 'tailwindcss';
+@import './tokens.css';
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    background: var(--sf-canvas);
+    color: var(--sf-ink);
+    font-family: var(--sf-font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scrollbar-color: var(--sf-scroll) var(--sf-soft);
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background:
+      radial-gradient(ellipse 68% 45% at 96% 0%, var(--sf-canvas-glow), transparent 68%),
+      var(--sf-canvas);
+    color: var(--sf-ink);
+    font-family: var(--sf-font-sans);
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--sf-ink-strong);
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+    margin: 0;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+    color: inherit;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--sf-accent);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px var(--sf-focus-ring);
+  }
+}
+
+@layer components {
+/* Tactile PaperFlow Atelier Primitives */
+.sf-mono {
+  font-family: var(--sf-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.sf-serif {
+  font-family: var(--sf-font-serif);
+  font-style: italic;
+  font-weight: 400;
+}
+
+.sf-card {
+  background: var(--sf-panel-elevated);
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-md);
+  box-shadow: var(--sf-shadow-sm);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.sf-card-interactive:hover {
+  border-color: var(--sf-line-active);
+  box-shadow: var(--sf-shadow-md);
+}
+
+.sf-surface-dim {
+  background: var(--sf-panel-dim);
+  border: 1px solid var(--sf-line);
+  border-radius: var(--sf-radius-md);
+}
+
+.sf-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--sf-muted);
+}
+
+.sf-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: var(--sf-radius-sm);
+  border: 1px solid var(--sf-line);
+  background: var(--sf-panel-elevated);
+  color: var(--sf-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, transform 120ms ease, box-shadow 140ms ease;
+}
+
+.sf-btn:hover:not(:disabled) {
+  background: var(--sf-soft);
+  border-color: var(--sf-line-active);
+}
+
+.sf-btn:active:not(:disabled) {
+  transform: translateY(0.5px);
+}
+
+.sf-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.sf-btn-sm {
+  min-height: 44px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+@media (min-width: 1025px) {
+  .sf-btn-compact {
+    min-height: 36px;
+    padding: 0 11px;
+    font-size: 12.5px;
+  }
+}
+
+.sf-btn-primary {
+  background: linear-gradient(155deg, var(--sf-action-start), var(--sf-action-end));
+  border-color: var(--sf-action-end);
+  color: var(--sf-action-ink);
+  box-shadow: 0 3px 10px rgba(168, 59, 0, 0.22);
+}
+
+.sf-btn-primary:hover:not(:disabled) {
+  background: linear-gradient(155deg, var(--sf-accent-bright), var(--sf-action-hover));
+  border-color: var(--sf-action-hover);
+  color: var(--sf-action-ink);
+}
+
+.sf-btn-danger {
+  background: var(--sf-danger-tint);
+  border-color: var(--sf-danger-line);
+  color: var(--sf-danger);
+}
+
+.sf-btn-danger:hover:not(:disabled) {
+  background: var(--sf-danger);
+  border-color: var(--sf-danger);
+  color: #fff;
+}
+
+.sf-btn-ghost {
+  background: transparent;
+  border-color: transparent;
+}
+
+.sf-btn-ghost:hover:not(:disabled) {
+  background: var(--sf-soft);
+  border-color: var(--sf-line);
+}
+
+.sf-input,
+.sf-select,
+.sf-textarea {
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border-radius: var(--sf-radius-sm);
+  border: 1px solid var(--sf-line);
+  background: var(--sf-panel-elevated);
+  color: var(--sf-ink);
+  font-size: 14px;
+  transition: border-color 140ms ease, box-shadow 140ms ease;
+}
+
+.sf-textarea {
+  min-height: 110px;
+  resize: vertical;
+  line-height: 1.55;
+}
+
+.sf-input:focus,
+.sf-select:focus,
+.sf-textarea:focus {
+  outline: none;
+  border-color: var(--sf-accent);
+  box-shadow: 0 0 0 3px var(--sf-focus-ring);
+}
+
+.sf-label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--sf-muted);
+  margin-bottom: 5px;
+}
+
+/* Table hygiene for Desktop & iPad */
+.sf-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sf-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+
+.sf-table th {
+  text-align: left;
+  padding: 11px 12px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--sf-muted);
+  border-bottom: 1px solid var(--sf-line);
+  white-space: nowrap;
+}
+
+.sf-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--sf-line-soft);
+  vertical-align: middle;
+}
+
+.sf-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.sf-table tbody tr:hover {
+  background: var(--sf-panel-tint);
+}
+
+/* Styled Bag SKU photo picker */
+.photo-picker {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border: 1.5px dashed var(--sf-line-strong);
+  border-radius: var(--sf-radius-sm);
+  background: var(--sf-panel-dim);
+  cursor: pointer;
+  min-height: 52px;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.photo-picker:hover {
+  border-color: var(--sf-accent);
+  background: var(--sf-soft);
+}
+
+/* Safe-area spacing for mobile bottom nav */
+.sf-bottom-safe {
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+}
+
+@keyframes sf-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.sf-animate-in {
+  animation: sf-fade-up 180ms ease-out;
+}

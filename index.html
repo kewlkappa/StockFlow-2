@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en-GB" data-stockflow-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="StockFlow 2 — Private UK solo reseller inventory, sales, listing, shipping, and bookkeeping workspace." />
+    <meta name="theme-color" content="#fdfbf7" />
+    <title>StockFlow 2 — UK Solo Reseller Workspace</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var isDark = localStorage.getItem('stockflow-paperflow-dark') === 'true';
+          document.documentElement.dataset.stockflowTheme = isDark ? 'dark' : 'paper';
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', isDark ? '#181310' : '#fdfbf7');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
