@@ -1,0 +1,1 @@
+export function detectFrontRetakes(){} export function scanOriginalPhotos(){return null}

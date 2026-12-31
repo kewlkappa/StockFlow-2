@@ -1,0 +1,64 @@
+/* Blush stationery theme */
+html[data-stockflow-theme="paper"]{
+ --pf-canvas:#fff8f9;--pf-ink:#482c39;--pf-muted:#765865;--pf-ink-light:#805866;--pf-soft:#fff3f6;
+ --pf-line:#efdce2;--pf-panel-tint:#fffaf9;--pf-accent:#ad285c;--pf-accent-deep:#97214a;
+ --pf-chart-profit:#187864;--pf-chart-sales:#d23570;--pf-age-recent:#ffc6d9;--pf-age-middle:#ea759e;--pf-age-older:#aa3463;
+ --bb-tape:#ffe8b7b8;--bb-rule:#f0c3d3;--bb-shadow:0 4px 14px #85345609,0 2px 0 #9a375709;--bb-step:#fff2f6;--bb-tint:#b03766;
+}
+html[data-stockflow-theme="dark"]{--bb-tape:#c66b8b80;--bb-rule:#805769;--bb-shadow:0 3px 18px #14081238;--bb-step:#3b2734;--bb-tint:#ffacc8;--pf-line:#644454;--pf-muted:#dcbacb;--pf-panel-edge:#392432;--pf-panel-float:#301f2dfc;--pf-line-strong:#835c6f;--pf-accent-deep:#ffacc8}
+html[data-stockflow-theme] body{font-family:ui-rounded,"Avenir Next","Trebuchet MS",system-ui,sans-serif}
+html[data-stockflow-theme=paper] body .app .main{background-color:var(--pf-canvas)}
+html[data-stockflow-theme] .app .topbar .topbar-brand{font:700 22px/1.1 Georgia,serif!important;letter-spacing:-.85px!important}
+html[data-stockflow-theme] .app .topbar .topbar-brand::before{
+ content:"";display:inline-block;width:31px;height:28px;margin-right:5px;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 38'%3E%3Cg fill='%23ffafc8' stroke='%23af315b' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M20 18 Q17 31 8 34 L13 35 17 37 Q21 29 22 20Q23 31 30 37L33 33 38 32Q28 29 25 16Z'/%3E%3Cpath d='M21 14Q6 -3 4 7Q-2 23 6 23Q12 22 21 18M23 14Q38 -3 40 7Q46 23 38 23Q32 22 23 18'/%3E%3Cpath d='M12 14L22 17L32 14' fill='none'/%3E%3Crect x='18' y='11' rx='3' width='8' height='10'/%3E%3C/g%3E%3C/svg%3E")
+}
+html[data-stockflow-theme] #content .bbpaper{position:relative;border-radius:22px!important;box-shadow:var(--bb-shadow);margin-top:4px!important}
+html[data-stockflow-theme=paper] #content .bbpaper{background:linear-gradient(95deg,#ffe8ee 5%,#fff0f444 48%,#ffe2ebad),linear-gradient(90deg,#fff7 50%,transparent 50%) 0 0/32px 32px,linear-gradient(#fff7 50%,transparent 50%) 0 0/32px 32px,#f8c9db!important}
+html[data-stockflow-theme] #content .bbpaper::before,html[data-stockflow-theme] #content .bbpaper::after{
+ content:"";position:absolute;top:-6px;left:6%;width:80px;height:17px;background:repeating-linear-gradient(90deg,#fff3 0 1px,transparent 1px 8px),var(--bb-tape);pointer-events:none;transform:rotate(-5deg);clip-path:polygon(0 0,100% 0,97% 25%,100% 50%,97% 75%,100% 100%,0 100%,3% 75%,0 50%,3% 25%)}
+html[data-stockflow-theme] #content .bbpaper::after{left:auto;right:6%;transform:rotate(5deg)}
+html[data-stockflow-theme] #content .bbpaper .bubus{filter:drop-shadow(0 3px 0 #fff) drop-shadow(0 3px 2px #94465813)}
+html[data-stockflow-theme] #content .bbpaper h2 em{color:var(--bb-tint);font-weight:500}
+html[data-stockflow-theme] #content .bbpaper .dashboard-eyebrow{letter-spacing:.09em!important;font-size:11px!important;line-height:1.4;overflow-wrap:anywhere}
+
+html[data-stockflow-theme=paper] #content :is(.pf-queue-tile,.pf-queue-tile.is-active){background:#fff!important;box-shadow:var(--bb-shadow)!important;border:1px solid #f2dce5!important;border-radius:16px!important}
+html[data-stockflow-theme] #content :is(.pf-queue-tile,.dashboard-kpi,.dashboard-panel,.card){border-radius:18px!important}
+html[data-stockflow-theme] #content .pf-queue-tile:hover{border-color:var(--pf-line-active)!important}
+html[data-stockflow-theme] #content :is(.dashboard-kpi .kpi-bottom,.pf-queue-copy small,.pf-queue-period,.dashboard-panel-head p,.inventory-age-legend-copy small){font-size:12px!important}
+html[data-stockflow-theme] #content .bbtitle,html[data-stockflow-theme] #content .dashboard-performance-panel h3{font:700 clamp(24px,2.35vw,35px)/1.1 Georgia,serif!important;letter-spacing:-.8px!important;color:var(--pf-ink)!important}
+html[data-stockflow-theme] #content .bbtitle{display:flex!important;align-items:center;gap:12px;margin:0!important}
+html[data-stockflow-theme] #content .bbtitle:before{
+ content:"";width:66px;height:66px;flex:none;transform:rotate(-4deg);background:url("stickers.webp") 0 0/200% 200% no-repeat;filter:drop-shadow(0 2px 0 #fff) drop-shadow(0 3px 2px #70809015)}
+html[data-stockflow-theme] #content[data-screen=sales] .bbtitle:before{background-position:100% 0}
+html[data-stockflow-theme] #content[data-screen=listings] .bbtitle:before{background-position:0 100%}
+html[data-stockflow-theme] #content:is([data-screen=expenses],[data-screen=settings]) .bbtitle:before{background-position:100% 100%}
+html[data-stockflow-theme] #content[data-screen=expenses] .pf-page-head .dashboard-eyebrow{display:none}
+html[data-stockflow-theme] #content .bbtitle .pf-serif{margin-left:-6px;color:var(--bb-tint)}
+html[data-stockflow-theme] #content .pf-row-more:not([open])>.actions{display:none!important}
+html[data-stockflow-theme] #content .incoming-order-actions[open]{justify-self:end;border-top:0;padding-top:0;grid-column:auto}
+html[data-stockflow-theme] #content .pf-row-more>summary{box-sizing:border-box;min-width:38px!important;min-height:36px!important}
+html[data-stockflow-theme] #content .pf-row-more[open]>.actions{box-shadow:0 8px 28px #54263e1f!important}
+html[data-stockflow-theme] #content .pf-row-more[open]>.actions button{min-height:40px!important}
+html[data-stockflow-theme] #content .inventory-age-donut[data-empty=false]{background:conic-gradient(var(--pf-age-recent) 0 var(--age-a),var(--pf-age-middle) var(--age-a) var(--age-b),var(--pf-age-older) var(--age-b) 100%)!important}
+html[data-stockflow-theme=paper] :is(.app,dialog,.modalback) button.primary{background:#bc3162!important;border-color:#ad2b5b!important}
+html[data-stockflow-theme] .app button:focus-visible{outline:3px solid var(--pf-accent)!important;outline-offset:2px}
+html[data-stockflow-theme] #content .sales-analytics-metrics label{cursor:pointer}
+html[data-stockflow-theme] #content .analytics-toggle:has(input:checked){background:var(--pf-accent-tint)!important}
+html[data-stockflow-theme] #content .sales-analytics-metrics input{accent-color:#b82e65!important}
+
+@media(max-width:900px){html[data-stockflow-theme] .app .topbar .topbar-brand::before{display:none}}
+@media(max-width:700px){
+ html[data-stockflow-theme] #content .incoming-order-actions[open]{grid-column:1/-1}
+ html[data-stockflow-theme] #content .bbtitle{font-size:24px!important;gap:8px!important}
+ html[data-stockflow-theme] #content .bbtitle::before{width:49px;height:49px}
+ html[data-stockflow-theme] #content .bbpaper .dashboard-eyebrow{font-size:10px!important;letter-spacing:.025em!important}
+
+ html[data-stockflow-theme] #content .bbpaper::after,html[data-stockflow-theme] #content .bbpaper::before{width:52px;height:13px}
+ html[data-stockflow-theme] #content .pf-row-more>summary{min-width:44px!important;min-height:42px!important}
+ html[data-stockflow-theme] #content .pf-row-more[open]>.actions button{min-height:44px!important}
+ html[data-stockflow-theme] #content[data-screen=sales]>.between:first-child>.actions{display:grid!important;grid-template-columns:1fr 1fr;gap:7px!important;width:100%}
+ html[data-stockflow-theme] #content[data-screen=sales]>.between:first-child>.actions button{padding:5px!important;min-width:0!important;white-space:normal}
+ html[data-stockflow-theme] .modal :is(input,textarea,select){font-size:16px!important}
+ html[data-stockflow-theme] #content .sales-analytics .analytics-toggle input{flex-shrink:0}
+}
+@media(prefers-reduced-motion:reduce){html[data-stockflow-theme] *{animation-duration:0s!important;transition-duration:0s!important;scroll-behavior:auto!important}}

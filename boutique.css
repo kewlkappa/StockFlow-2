@@ -1,0 +1,28 @@
+html:root{color-scheme:light;--pf-chart-sales:#d94579;--pf-chart-profit:#168268;--pf-accent:#cb406f;--pf-bg:#fff8fa;--pf-muted:#806172;--pf-panel:#fff;--pf-line:#eedde5;--pf-text:#432838}
+body .app .main .dashboard-welcome{border:1px solid #f7d6e3;border-radius:24px;background:linear-gradient(95deg,#ffe5ef 15%,#fff0f677),linear-gradient(90deg,#fff6 50%,transparent 50%) 0 0/34px 34px,linear-gradient(#fff6 50%,transparent 50%) 0 0/34px 34px,#fbd8e6;display:flex;justify-content:space-between;align-items:center;padding:18px 26px;position:relative;gap:12px}
+.bubus{width:clamp(155px,19%,230px);max-height:140px;object-fit:contain;margin:-10px auto}
+.bbheart{color:#de5887}
+body .dashboard-welcome h2,body .brand.topbar-brand{font-family:Georgia,serif;letter-spacing:-.7px}
+#openShippingMailbox,[data-page=ebay],[data-vinted-check],#openScanDelivered,#openScanCompletedPayouts,#biScanScreenshots,#biScreenshots,#analyseStockPhotos,#postStockToEbay,[for=stockEbayPrice],#syncEbayOrdersBtn,[data-fast-post-ebay],[data-wholesale-ebay],[data-bulk-post-ebay],[data-prepare-ebay],[data-action=new-ai-listing],#bulkReviewEbay,#bulkEbayBar,#saleEndEbayWrap,#bkRescanBtn,#bulkAnalyse,#checkEbayListings,#bundleListingGenerate,[data-end-ebay-listing]{display:none!important}
+body .app button.primary,body .modal button.primary,body dialog button.primary{background:#cc416f!important;color:white!important;border-color:#c9396b!important}
+body #bottomNav .bottom-nav-track{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+@media(max-width:700px){body .app .main .dashboard-welcome{flex-wrap:wrap;padding:14px;gap:6px}body .dashboard-welcome .dashboard-period{width:100%}.bubus{width:30%;margin:0}.dashboard-welcome>div:first-child{max-width:67%}}
+html[data-stockflow-theme="paper"]{--pf-accent-rgb:200,55,108;--pf-canvas:#fff7fa;--pf-panel-edge:#fffafb;--pf-panel-dim:#fff3f7;--pf-panel-tint:#fff7fa;--pf-soft:#fff2f6;--pf-soft-strong:#fce4ee;--pf-ink:#422737;--pf-muted:#795e6b;--pf-line:#efdce5;--pf-line-soft:#8a496329;--pf-line-strong:#ddbccc;--pf-line-warm:#edc5d8;--pf-line-active:#ce6689;--pf-accent:#bd3364;--pf-accent-deep:#a62354;--pf-accent-ink:#702240;--pf-accent-tint:#ffe0eb;--pf-wash:#ffd8e7;--pf-wash-soft:#ffedf4;--pf-action-start:#da4a79;--pf-action-end:#c13569;--pf-action-hover:#aa2550;--pf-chart-sales:#d63e75;--pf-chart-area:#fa8ab3;--pf-track:#f5dee8;--pf-scroll:#d7a3b6;--pf-age-recent:#f8c1d9;--pf-age-middle:#df739f;--pf-age-older:#a52d5a}
+html[data-stockflow-theme="dark"]{--pf-accent:#ffa8c7;--pf-accent-rgb:255,168,199;--pf-chart-sales:#fa8db3;--pf-action-start:#c34473;--pf-action-end:#b73667;--pf-action-ink:white;--pf-canvas:#1d141c;--pf-panel:#30232c;--pf-panel-dim:#402c3a;--pf-panel-tint:#352531;--pf-soft:#442f3a;--pf-ink:#fff5f9}
+html[data-stockflow-theme="dark"] body .app .main .dashboard-welcome{background:#452636;border-color:#77435e}
+html[data-stockflow-theme] #content .dashboard-welcome{display:flex!important;align-items:center!important;gap:12px!important;padding:16px 22px!important}
+html[data-stockflow-theme] #content .dashboard-welcome h2{font:700 clamp(24px,2.5vw,38px)/1.1 Georgia,serif!important;letter-spacing:-1.1px!important;margin:8px 0!important}
+html[data-stockflow-theme] #content .dashboard-welcome .dashboard-period{min-width:175px}
+
+html[data-stockflow-theme] body #openShippingMailbox,html[data-stockflow-theme] body #content [data-vinted-check],html[data-stockflow-theme] body #content [data-action="new-ai-listing"],html[data-stockflow-theme] #modalBody #analyseStockPhotos,html[data-stockflow-theme] #modalBody #postStockToEbay{display:none!important}
+@media(max-width:700px){html[data-stockflow-theme] #content .dashboard-welcome{padding:12px!important;gap:6px!important}html[data-stockflow-theme] #content .dashboard-welcome .dashboard-period{min-width:0;width:100%}}
+html[data-stockflow-theme] body :is(.pf-bi-scan-box,[data-open-sale-label],#saleShippingLabel,#bkAiCoverCheckBtn,#bkRescanBtn,#openScanCompletedPayouts,#openScanDelivered,#syncEbayOrdersBtn,#bulkAnalyse,[data-fast-post-ebay],[data-bulk-post-ebay],[data-wholesale-ebay],[data-prepare-ebay],#saleEndEbayWrap,#saleEndEbayLabel,#saleEndEbayAuto,#postStockToEbay,#bundleListingRetry,[for=stockEbayPrice]){display:none!important}
+@media(max-width:700px){
+ html[data-stockflow-theme] #content .dashboard-welcome{display:grid!important;grid-template-columns:1.7fr 1fr!important;gap:9px 5px!important}
+ html[data-stockflow-theme] #content .dashboard-welcome>div:first-child{max-width:none}
+ html[data-stockflow-theme] #content .dashboard-welcome .dashboard-period{grid-column:1/-1}
+ .bubus{width:100%;margin:0}
+ html[data-stockflow-theme] #content .sales-analytics-metrics{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px!important}
+ html[data-stockflow-theme] #content .sales-analytics-metrics label.analytics-toggle{display:flex;white-space:normal!important;gap:5px!important;line-height:1.18;min-width:0!important;min-height:44px;padding:7px!important;font-size:12px!important}
+ html[data-stockflow-theme] #content .sales-analytics-metrics label span{white-space:normal}
+}
