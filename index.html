@@ -1457,6 +1457,76 @@ button:not(:disabled):active{transform:scale(.975)}
 <link rel="stylesheet" href="bulk/bulk.css"><link rel="stylesheet" href="paperflow.css"><script defer src="paperflow.js"></script><link rel="stylesheet" href="boutique.css"><link rel="stylesheet" href="scrapbook.css">
 
 
+<style>
+/* Calendar year goal */
+.yg{
+  --yg-a:#be285e;--yg-b:#ff91ae;--yg-wash:#ffdaeb;
+  isolation:isolate;position:relative;overflow:hidden;container-type:inline-size;
+  display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;
+  border:1px solid var(--pf-line,var(--line));border-radius:21px;
+  background:linear-gradient(110deg,var(--pf-panel,var(--panel)) 30%,color-mix(in srgb,var(--yg-wash) 74%,var(--pf-panel,var(--panel))));
+  color:var(--pf-ink,var(--text));padding:20px clamp(16px,2vw,28px);
+  font-variant-numeric:tabular-nums;
+}
+@media(max-width:1049px){.yg{margin:16px 0}}
+html[data-stockflow-theme=dark] .yg{--yg-wash:#71324e}
+.yg-body{width:54%;min-width:0}
+.yg-title{font-size:11px;font-weight:800;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--pf-accent,var(--accent))}
+.yg-amount{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:4px 0;line-height:1.12;overflow-wrap:anywhere}
+.yg-amount b{font-size:clamp(27px,4.1cqw,40px);letter-spacing:-.05em}
+.yg-amount span{font-size:16px;font-weight:600;color:var(--pf-muted,var(--muted))}
+.yg-sub,.yg-caption{font-size:13px;font-weight:550}
+.yg-sub{color:var(--pf-muted,var(--muted))}
+.yg-meter{position:relative;margin:14px 0 8px;height:10px;background:color-mix(in srgb,currentColor 12%,transparent);border-radius:12px;overflow:hidden}
+.yg-meter div{height:100%;position:relative;overflow:hidden;border-radius:inherit;transform-origin:left;background:linear-gradient(95deg,var(--yg-a),var(--yg-b))}
+.yg-meter div:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,#fff9,transparent 68%);transform:translateX(-100%)}
+.yg-meter i{position:absolute;inset-block:0;width:3px;background:var(--pf-panel,var(--panel))}
+.yg-caption{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;line-height:1.4}
+.yg-caption strong{color:var(--pf-accent,var(--accent))}
+.yg-scene{position:absolute;right:0;bottom:0;height:100%;width:40%;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 32%)}
+.yg-flag,.yg-star{transform-box:fill-box;transform-origin:50% 100%}
+.yg-star{transform-origin:center}
+.yg-won .yg-caption{color:var(--pf-success,var(--green));font-weight:700}
+.yg-confetti{position:absolute;top:-10px;width:7px;height:10px;background:var(--yg-a);pointer-events:none}
+.yg-confetti:nth-child(odd){background:var(--yg-b);border-radius:50%}
+#yearGoalForm:not([hidden]){display:flex;flex:1 0 100%;min-width:0;align-items:end;gap:10px;flex-wrap:wrap;background:var(--pf-panel,var(--panel));padding:14px;border-radius:14px}
+#yearGoalForm label{flex:1 1 150px;min-width:0;display:grid;gap:4px}
+#yearGoalForm :is(input,select){min-width:0;width:100%;font-size:16px;min-height:44px}
+#content .yg button{min-height:44px;white-space:nowrap}
+@container(max-width:690px){
+  .yg-body{width:100%;min-height:90px}
+  .yg-title{max-width:65%}
+  .yg-amount,.yg-sub{max-width:65%}
+  .yg-amount span{font-size:14px}
+  .yg-scene{width:38%;height:78px;top:46px;bottom:auto;opacity:.9;mask-image:linear-gradient(90deg,transparent,#000 35%)}
+  .yg-caption{font-size:12px}
+  #yearGoalEdit{position:absolute;top:10px;right:16px}
+  .yg-meter{margin-top:26px}
+}
+@container(max-width:450px){
+  .yg-scene{top:53px;width:40%;height:66px}
+  #yearGoalEdit{top:12px;right:12px;font-size:12px;padding:6px 10px}
+  .yg-title{letter-spacing:.065em}
+  .yg-caption{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:no-preference){
+  .yg:not(.yg-still) .yg-meter div{animation:yg-grow 1.1s cubic-bezier(.18,.75,.25,1) both}
+  .yg:not(.yg-still) .yg-meter div:after{animation:yg-sheen 1s .7s ease-out}
+  .yg:not(.yg-still) .yg-sun{animation:yg-rise 1.2s ease-out both}
+  .yg-flag{animation:yg-wave 3s ease-in-out infinite alternate}
+  .yg-star{animation:yg-spark 2.4s ease-in-out infinite alternate}
+  .yg-route{animation:yg-walk 6s linear infinite}
+}
+@keyframes yg-grow{from{transform:scaleX(0)}}
+@keyframes yg-sheen{to{transform:translateX(100%)}}
+@keyframes yg-rise{from{transform:translateY(60px);opacity:.2}}
+@keyframes yg-wave{to{transform:translateY(-6px) rotate(5deg)}}
+@keyframes yg-spark{to{opacity:.32;transform:scale(.76)}}
+@keyframes yg-walk{to{stroke-dashoffset:-54}}
+
+.yg-amount b{font-family:Georgia,serif}
+.yg{border-style:dashed;box-shadow:var(--bb-shadow)}
+</style>
 </head>
 <body>
 <div class="app">
@@ -5512,6 +5582,98 @@ function openBuyingReview(){
   group.onclick=e=>{if(e.target.dataset.by)draw(e.target.dataset.by)};
   draw('supplier');
 }
+function yearlyGoalPanel(sold,today){
+  const year=today.slice(0,4), start=year+'-01-01', goal=db.settings.yearlyGoals?.[year];
+  const target=Number.isSafeInteger(goal?.pence)&&goal.pence>0?goal.pence:0;
+  const revenue=goal?.metric==='revenue', label=revenue?'Revenue':'Net profit';
+  const inYear=date=>date>=start&&date<=today;
+  const orders=sold.filter(order=>inYear(dashboardRecognitionDate(order)));
+  const cents=value=>Math.round((Number(value)||0)*100);
+  let actual=orders.reduce((total,o)=>total+cents(revenue?netSaleRevenue(o):calcOrderProfit(o)),0);
+  if(!revenue){
+    actual-=db.expenses.reduce((total,e)=>total+(inYear(e.date)?cents(e.amount):0),0);
+    actual-=cents(returnLosses(db.orders,start,today,false));
+  }
+  const left=Math.max(0,target-actual), reached=target>0&&!left;
+  const days=1+(Date.parse(year+'-12-31')-Date.parse(today))/86400000;
+  const weekly=Math.ceil(left*Math.min(7,days)/days);
+  const pct=target?Math.max(0,Math.min(100,100*actual/target)):0;
+  const percent=reached?'100%':pct>0&&pct<0.1?'<0.1%':Math.floor(pct*10)/10+'%';
+  const amount=p=>esc(money(p/100).replace(/\.00$/,''));
+  const detail=reached?(actual===target?'Goal reached!':amount(actual-target)+' above goal!'):
+    amount(left)+' to go · '+amount(weekly)+(days<7?' by 31 Dec':' / week');
+  return `<section class="yg${reached?' yg-won':''}" aria-label="Yearly goal" data-year="${year}">
+    <svg class="yg-scene" focusable="false" aria-hidden="true" viewBox="0 0 420 200" preserveAspectRatio="xMaxYMax meet">
+      <circle class="yg-sun" cx="266" cy="99" r="62" fill="#ffce8c"/>
+      <path fill="#fff8fc" d="M127 98q-5-20 19-17c5-31 43-30 47-5q26-6 26 22ZM329 78q-1-14 16-13c6-24 33-22 36-4q21-2 21 17Z"/>
+      <path fill="#f3a8c7" d="M0 200Q110 81 198 119T420 86V200Z"/>
+      <path fill="#dc739e" d="M74 200Q166 95 261 135T420 104V200Z"/>
+      <path fill="#ad486e" d="M131 200Q196 180 270 176T420 135V200Z"/>
+      <path class="yg-route" stroke="#fff4e0" stroke-dasharray="3 6" stroke-linecap="round" stroke-width="2.4" fill="none" d="M143 195Q173 172 239 168T242 143Q195 129 276 111"/>
+      <g class="yg-flag" stroke-linejoin="round"><path fill="#cb356c" stroke="#fff9f0" stroke-width="5" d="M277 100C168 35 254 2 277 48C305 4 378 54 277 100Z"/><path fill="none" stroke-linecap="round" stroke="#ffb4c9" stroke-width="6" d="M245 59q0-10 11-11"/></g>
+      <path class="yg-star" fill="#fff9e5" d="M215 17l3 11 11 3-11 3-3 11-3-11-11-3 11-3ZM331 85l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
+      <g fill="#fff6fc"><path id="yg-flower" d="M0-5C-11-21-21-1-7 0C-23 9-5 19 0 6C4 21 22 10 8 0C22-2 10-20 0-5Z" transform="translate(362 169)"/><circle cx="362" cy="169" r="5" fill="#ffcc73"/></g>
+    </svg>
+    <div class="yg-body">
+      <div class="yg-title">${year} · Yearly goal</div>
+      <div class="yg-amount"><b>${amount(actual)}</b> ${target?'<span>of '+amount(target)+'</span>':''}</div>
+      <div class="yg-sub">${label} since 1 Jan</div>
+      ${target?`<div class="yg-meter" role="progressbar" aria-label="${label} goal" aria-valuenow="${pct}">
+        <div style="width:${pct}%"></div>${[25,50,75].map(mark=>'<i style="left:'+mark+'%"></i>').join('')}
+      </div>
+      <div class="yg-caption"><strong>${esc(percent)}</strong><span>${detail}</span></div>`:''}
+    </div>
+    <button id="yearGoalEdit" type="button" class="${target?'':'primary'}" aria-expanded="false" aria-controls="yearGoalForm">${target?'Edit goal':'Set goal'} ↗</button>
+    <form id="yearGoalForm" hidden>
+      <label>Track<select name="metric" data-custom-select="native"><option value="profit">Net profit</option><option value="revenue" ${revenue?'selected':''}>Revenue</option></select></label>
+      <label>${year} target (£)<input type="number" name="amount" min="0.01" max="999999999.99" step="0.01" required inputmode="decimal" value="${target?target/100:''}"></label>
+      <button class="primary" type="submit">Save goal</button>
+      <button type="button" id="yearGoalCancel">Cancel</button>
+    </form>
+  </section>`;
+}
+
+function bindYearlyGoal(){
+  const edit=document.getElementById('yearGoalEdit'), form=document.getElementById('yearGoalForm');
+  if(!edit||!form)return;
+  const panel=form.closest('.yg'), year=panel.dataset.year;
+  const toggle=open=>{
+    form.hidden=!open;
+    edit.setAttribute('aria-expanded',String(open));
+    if(open){form.elements.amount.focus();form.elements.amount.select()}
+    else{form.reset();edit.focus({preventScroll:true})}
+  };
+  edit.onclick=()=>toggle(form.hidden);
+  form.querySelector('#yearGoalCancel').onclick=()=>toggle(false);
+  form.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();toggle(false)}};
+  form.onsubmit=e=>{
+    e.preventDefault();
+    if(year!==dateNow().slice(0,4)){render();return}
+    const pence=Math.round(form.elements.amount.valueAsNumber*100);
+    if(!Number.isSafeInteger(pence)||pence<=0)return;
+    const metric=form.elements.metric.value==='revenue'?'revenue':'profit';
+    db.settings.yearlyGoals={...db.settings.yearlyGoals,[year]:{metric,pence}};
+    if(save()!==false)document.getElementById('yearGoalEdit')?.focus({preventScroll:true});
+  };
+  const previous=bindYearlyGoal.last;
+  const current=year+':'+panel.querySelector('.yg-body').textContent;
+  bindYearlyGoal.last=current;
+  if(previous===current)panel.classList.add('yg-still');
+  const won=panel.classList.contains('yg-won');
+  const celebrate=won&&bindYearlyGoal.wonYear!==year;
+  bindYearlyGoal.wonYear=won?year:null;
+  if(celebrate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
+    for(let i=0;i<24;i++){
+      const piece=document.createElement('span');
+      piece.className='yg-confetti';
+      piece.style.left=(i+0.5)*100/24+'%';
+      panel.append(piece);
+      piece.animate([{transform:'translateY(-10px)'},{transform:'translate(18px,240px) rotate(400deg)'}],
+        {duration:1150+i%5*130,delay:i%7*70}).onfinish=()=>piece.remove();
+    }
+  }
+}
+
 function dashboardPage(){
   const stock=db.inventory.filter(i=>i.status!=='Sold'&&i.status!=='Returned'&&!['Damaged','Missing'].includes(i.deliveryCheck));
   const unknownStockCosts=stock.filter(i=>i.buyCost===null||i.buyCost===undefined||i.buyCost==='').length;
@@ -5594,6 +5756,7 @@ const birthdayGoalRevenue=sumKnownRevenue(sold);
       </div>
       ${vintedRemovalRemindersBanner()}
     </section>
+    ${yearlyGoalPanel(sold,today)}
     ${customGoalsWidgetPanel()}
     <section class="dashboard-kpis">
       <article class="dashboard-kpi"><div class="kpi-top"><span>Net sales revenue</span><span class="kpi-icon">↗</span></div><strong class="pf-mono pf-countup">${money(periodRev)}</strong><div class="kpi-bottom"><span>${buyerOrderCount(periodOrders)} sales · ${rangeLabel}</span>${salesKpiTrend(sold,"revenue")}<div class="kpi-bottom-right">${changeBadge(comparisonRevenue,previousRevenue)}<span class="kpi-comparison-caption">${comparisonLabel}</span></div></div></article>
@@ -10831,6 +10994,7 @@ function bindPage(){
   document.querySelectorAll('[data-copy-draft]').forEach(b=>b.onclick=()=>{const d=db.drafts.find(x=>x.id===b.dataset.copyDraft);if(d)copyPreparedListing('Title: '+d.title+'\nDescription:\n'+d.description,d,b)});
   if(page==='dashboard'){
     maybeAutoSyncEbayOrders();
+    bindYearlyGoal();
     const monthInput=document.getElementById('monthlyTargetMonth');
     if(monthInput){
       monthInput.value=monthInput.dataset.month||dateNow().slice(0,7);
