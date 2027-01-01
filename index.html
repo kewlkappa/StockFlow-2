@@ -1459,73 +1459,35 @@ button:not(:disabled):active{transform:scale(.975)}
 
 <style>
 /* Calendar year goal */
-.yg{
-  --yg-a:#be285e;--yg-b:#ff91ae;--yg-wash:#ffdaeb;
-  isolation:isolate;position:relative;overflow:hidden;container-type:inline-size;
-  display:flex;align-items:center;flex-wrap:wrap;gap:14px 20px;
-  border:1px solid var(--pf-line,var(--line));border-radius:21px;
-  background:linear-gradient(110deg,var(--pf-panel,var(--panel)) 30%,color-mix(in srgb,var(--yg-wash) 74%,var(--pf-panel,var(--panel))));
-  color:var(--pf-ink,var(--text));padding:20px clamp(16px,2vw,28px);
-  font-variant-numeric:tabular-nums;
-}
-@media(max-width:1049px){.yg{margin:16px 0}}
-html[data-stockflow-theme=dark] .yg{--yg-wash:#71324e}
-.yg-body{width:54%;min-width:0}
-.yg-title{font-size:11px;font-weight:800;line-height:1.4;text-transform:uppercase;letter-spacing:.14em;color:var(--pf-accent,var(--accent))}
-.yg-amount{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;margin:4px 0;line-height:1.12;overflow-wrap:anywhere}
-.yg-amount b{font-size:clamp(27px,4.1cqw,40px);letter-spacing:-.05em}
-.yg-amount span{font-size:16px;font-weight:600;color:var(--pf-muted,var(--muted))}
-.yg-sub,.yg-caption{font-size:13px;font-weight:550}
-.yg-sub{color:var(--pf-muted,var(--muted))}
-.yg-meter{position:relative;margin:14px 0 8px;height:10px;background:color-mix(in srgb,currentColor 12%,transparent);border-radius:12px;overflow:hidden}
-.yg-meter div{height:100%;position:relative;overflow:hidden;border-radius:inherit;transform-origin:left;background:linear-gradient(95deg,var(--yg-a),var(--yg-b))}
-.yg-meter div:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 32%,#fff9,transparent 68%);transform:translateX(-100%)}
-.yg-meter i{position:absolute;inset-block:0;width:3px;background:var(--pf-panel,var(--panel))}
-.yg-caption{display:flex;justify-content:space-between;gap:4px 10px;flex-wrap:wrap;line-height:1.4}
-.yg-caption strong{color:var(--pf-accent,var(--accent))}
-.yg-scene{position:absolute;right:0;bottom:0;height:100%;width:40%;z-index:-1;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 32%)}
-.yg-flag,.yg-star{transform-box:fill-box;transform-origin:50% 100%}
-.yg-star{transform-origin:center}
-.yg-won .yg-caption{color:var(--pf-success,var(--green));font-weight:700}
-.yg-confetti{position:absolute;top:-10px;width:7px;height:10px;background:var(--yg-a);pointer-events:none}
-.yg-confetti:nth-child(odd){background:var(--yg-b);border-radius:50%}
-#yearGoalForm:not([hidden]){display:flex;flex:1 0 100%;min-width:0;align-items:end;gap:10px;flex-wrap:wrap;background:var(--pf-panel,var(--panel));padding:14px;border-radius:14px}
+.yg{position:relative;min-width:0;grid-column:1/-1}
+.yg-card{position:relative;isolation:isolate;overflow:hidden;border-radius:21px;background:#0c1024;box-shadow:0 5px 18px #2510281c}
+.yg-stage{width:100%;min-height:1px}
+.yg-display{display:block;width:100%;height:auto;max-height:340px}
+.yg-display text{font-family:Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+#content .yg button{min-height:44px;white-space:nowrap}
+#content .yg #yearGoalEdit{position:absolute;right:0;top:0;width:max(52px,10%);height:26%;opacity:0;cursor:pointer}
+#content .yg #yearGoalEdit:focus-visible{opacity:1;outline:2px solid white;outline-offset:-4px}
+#content .yg #yearGoalEdit:focus-visible:before{content:attr(title)}
+#content .yg .yg-set{position:absolute;left:5%;bottom:8%;min-width:128px}
+#yearGoalForm:not([hidden]){display:flex;align-items:end;gap:10px;flex-wrap:wrap;background:var(--pf-panel,var(--panel));padding:14px;border-radius:14px;margin-top:8px}
 #yearGoalForm label{flex:1 1 150px;min-width:0;display:grid;gap:4px}
 #yearGoalForm :is(input,select){min-width:0;width:100%;font-size:16px;min-height:44px}
-#content .yg button{min-height:44px;white-space:nowrap}
-@container(max-width:690px){
-  .yg-body{width:100%;min-height:90px}
-  .yg-title{max-width:65%}
-  .yg-amount,.yg-sub{max-width:65%}
-  .yg-amount span{font-size:14px}
-  .yg-scene{width:38%;height:78px;top:46px;bottom:auto;opacity:.9;mask-image:linear-gradient(90deg,transparent,#000 35%)}
-  .yg-caption{font-size:12px}
-  #yearGoalEdit{position:absolute;top:10px;right:16px}
-  .yg-meter{margin-top:26px}
-}
-@container(max-width:450px){
-  .yg-scene{top:53px;width:40%;height:66px}
-  #yearGoalEdit{top:12px;right:12px;font-size:12px;padding:6px 10px}
-  .yg-title{letter-spacing:.065em}
-  .yg-caption{justify-content:flex-start}
-}
+@media(max-width:1049px){.yg{margin:16px 0}}
 @media(prefers-reduced-motion:no-preference){
-  .yg:not(.yg-still) .yg-meter div{animation:yg-grow 1.1s cubic-bezier(.18,.75,.25,1) both}
-  .yg:not(.yg-still) .yg-meter div:after{animation:yg-sheen 1s .7s ease-out}
-  .yg:not(.yg-still) .yg-sun{animation:yg-rise 1.2s ease-out both}
-  .yg-flag{animation:yg-wave 3s ease-in-out infinite alternate}
-  .yg-star{animation:yg-spark 2.4s ease-in-out infinite alternate}
-  .yg-route{animation:yg-walk 6s linear infinite}
+  .yg-display #ygScarf{transform-box:fill-box;transform-origin:right;animation:yg-wave 1.6s ease-in-out infinite alternate}
+  .yg-display #ygWing{transform-box:fill-box;transform-origin:right;animation:yg-wave 1.8s ease-in-out infinite alternate}
 }
-@keyframes yg-grow{from{transform:scaleX(0)}}
-@keyframes yg-sheen{to{transform:translateX(100%)}}
-@keyframes yg-rise{from{transform:translateY(60px);opacity:.2}}
-@keyframes yg-wave{to{transform:translateY(-6px) rotate(5deg)}}
-@keyframes yg-spark{to{opacity:.32;transform:scale(.76)}}
-@keyframes yg-walk{to{stroke-dashoffset:-54}}
-
-.yg-amount b{font-family:Georgia,serif}
-.yg{border-style:dashed;box-shadow:var(--bb-shadow)}
+@keyframes yg-wave{to{transform:skewY(-4deg)}}
+#yearlySaveEffect{position:fixed;top:calc(env(safe-area-inset-top,0px) + 16px);left:50%;transform:translateX(-50%) skew(-8deg);z-index:10030;display:flex;align-items:center;justify-content:center;gap:10px;max-width:90vw;padding:12px 22px;background:#4c1641;color:#ffe2ef;border:1px solid currentColor;box-shadow:0 6px 32px #100e2440;pointer-events:none;font:italic 800 15px/1.3 system-ui,sans-serif;overflow:hidden}
+#yearlySaveEffect:before{content:"";width:17px;height:13px;background:repeating-linear-gradient(90deg,currentColor 0 3px,transparent 3px 6px);transform:skew(-10deg)}
+#yearlySaveEffect[data-type=down]{color:#f0dcea}
+#yearlySaveEffect[data-type=level]{background:linear-gradient(120deg,#fff1bd,#ff90be);color:#1b1422}
+@media(prefers-reduced-motion:no-preference){
+ #yearlySaveEffect{animation:yg-arrive 1.85s both}
+ #yearlySaveEffect:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 37%,#ffffff70,transparent 63%);animation:yg-glint .65s .18s both}
+}
+@keyframes yg-arrive{0%{opacity:0;transform:translate(-80%,4px) skew(-16deg) scale(.85)}12%{opacity:1;transform:translate(-47%,0) skew(-8deg) scale(1.05)}20%,82%{opacity:1;transform:translate(-50%,0) skew(-8deg)}100%{opacity:0;transform:translate(-42%,-12px) skew(-12deg)}}
+@keyframes yg-glint{from{transform:translateX(-85%)}to{transform:translateX(85%)}}
 </style>
 </head>
 <body>
@@ -3026,6 +2988,7 @@ function save(options){
   }
   try{if(options?.sync!==false&&typeof queueCloudSync==='function')queueCloudSync(lastSavedSnapshot)}
   catch(error){console.error('Bubu’s Boutique saved locally but could not queue cloud sync',error)}
+  try{yearlySaveEffect(previousSnapshot,snapshot,options)}catch(error){console.warn('Yearly goal feedback unavailable',error)}
   if(expiredPhotos.length)void deleteUnreferencedRecordPhotos(expiredPhotos);
   return true;
 }
@@ -5582,8 +5545,8 @@ function openBuyingReview(){
   group.onclick=e=>{if(e.target.dataset.by)draw(e.target.dataset.by)};
   draw('supplier');
 }
-function yearlyGoalPanel(sold,today){
-  const year=today.slice(0,4), start=year+'-01-01', goal=db.settings.yearlyGoals?.[year];
+function yearlyGoalStats(sold,today,workspace=db){
+  const year=today.slice(0,4), start=year+'-01-01', goal=workspace.settings.yearlyGoals?.[year];
   const target=Number.isSafeInteger(goal?.pence)&&goal.pence>0?goal.pence:0;
   const revenue=goal?.metric==='revenue', label=revenue?'Revenue':'Net profit';
   const inYear=date=>date>=start&&date<=today;
@@ -5591,39 +5554,186 @@ function yearlyGoalPanel(sold,today){
   const cents=value=>Math.round((Number(value)||0)*100);
   let actual=orders.reduce((total,o)=>total+cents(revenue?netSaleRevenue(o):calcOrderProfit(o)),0);
   if(!revenue){
-    actual-=db.expenses.reduce((total,e)=>total+(inYear(e.date)?cents(e.amount):0),0);
-    actual-=cents(returnLosses(db.orders,start,today,false));
+    actual-=workspace.expenses.reduce((total,e)=>total+(inYear(e.date)?cents(e.amount):0),0);
+    actual-=cents(returnLosses(workspace.orders,start,today,false));
   }
-  const left=Math.max(0,target-actual), reached=target>0&&!left;
   const days=1+(Date.parse(year+'-12-31')-Date.parse(today))/86400000;
-  const weekly=Math.ceil(left*Math.min(7,days)/days);
-  const pct=target?Math.max(0,Math.min(100,100*actual/target)):0;
-  const percent=reached?'100%':pct>0&&pct<0.1?'<0.1%':Math.floor(pct*10)/10+'%';
-  const amount=p=>esc(money(p/100).replace(/\.00$/,''));
-  const detail=reached?(actual===target?'Goal reached!':amount(actual-target)+' above goal!'):
-    amount(left)+' to go · '+amount(weekly)+(days<7?' by 31 Dec':' / week');
-  return `<section class="yg${reached?' yg-won':''}" aria-label="Yearly goal" data-year="${year}">
-    <svg class="yg-scene" focusable="false" aria-hidden="true" viewBox="0 0 420 200" preserveAspectRatio="xMaxYMax meet">
-      <circle class="yg-sun" cx="266" cy="99" r="62" fill="#ffce8c"/>
-      <path fill="#fff8fc" d="M127 98q-5-20 19-17c5-31 43-30 47-5q26-6 26 22ZM329 78q-1-14 16-13c6-24 33-22 36-4q21-2 21 17Z"/>
-      <path fill="#f3a8c7" d="M0 200Q110 81 198 119T420 86V200Z"/>
-      <path fill="#dc739e" d="M74 200Q166 95 261 135T420 104V200Z"/>
-      <path fill="#ad486e" d="M131 200Q196 180 270 176T420 135V200Z"/>
-      <path class="yg-route" stroke="#fff4e0" stroke-dasharray="3 6" stroke-linecap="round" stroke-width="2.4" fill="none" d="M143 195Q173 172 239 168T242 143Q195 129 276 111"/>
-      <g class="yg-flag" stroke-linejoin="round"><path fill="#cb356c" stroke="#fff9f0" stroke-width="5" d="M277 100C168 35 254 2 277 48C305 4 378 54 277 100Z"/><path fill="none" stroke-linecap="round" stroke="#ffb4c9" stroke-width="6" d="M245 59q0-10 11-11"/></g>
-      <path class="yg-star" fill="#fff9e5" d="M215 17l3 11 11 3-11 3-3 11-3-11-11-3 11-3ZM331 85l3 10 10 3-10 3-3 10-3-10-10-3 10-3Z"/>
-      <g fill="#fff6fc"><path id="yg-flower" d="M0-5C-11-21-21-1-7 0C-23 9-5 19 0 6C4 21 22 10 8 0C22-2 10-20 0-5Z" transform="translate(362 169)"/><circle cx="362" cy="169" r="5" fill="#ffcc73"/></g>
-    </svg>
-    <div class="yg-body">
-      <div class="yg-title">${year} · Yearly goal</div>
-      <div class="yg-amount"><b>${amount(actual)}</b> ${target?'<span>of '+amount(target)+'</span>':''}</div>
-      <div class="yg-sub">${label} since 1 Jan</div>
-      ${target?`<div class="yg-meter" role="progressbar" aria-label="${label} goal" aria-valuenow="${pct}">
-        <div style="width:${pct}%"></div>${[25,50,75].map(mark=>'<i style="left:'+mark+'%"></i>').join('')}
-      </div>
-      <div class="yg-caption"><strong>${esc(percent)}</strong><span>${detail}</span></div>`:''}
+  return {year,label,target,actual,days};
+}
+function yearlyFigure(pence){return money(pence/100).replace(/\.00$/,'')}
+function yearlyPercent(actual,target){
+  return target?Math.max(0,Math.min(100,100*actual/target)):0;
+}
+function yearlyStage(s,width){
+  const pink=true, small=width<500, w=small?360:width<660?530:720,h=small?216:190;
+  const x=small?20:26, cx=w-(small?81:w===530?105:144), cy=small?85:94;
+  const track=small?w-2*x:w===530?285:382, ty=small?153:131;
+  const fill=pink?'#fff8fa':'#fff9ed',soft=pink?'#ffd7e9':'#c5c6de',accent=pink?'#ffe39d':'#ffbd50';
+  const colors=pink?['#431747','#9f3977','#fd87ad','#ffedc3','#ff72ac']:['#0c1024','#502041','#ff6e23','#fff182','#ff601c'];
+  const maxText=small?180:track, font=small?34:40;
+  const pts=Array.from({length:34},(_,i)=>{
+    const angle=i*2.39996,r=72+i%6*9;
+    return '<path transform="rotate('+angle*57.296+')" d="M'+r+' 0l145 -'+(1+i%5)+'v'+(2+i%4)+'Z"/>';
+  }).join('');
+  const particles=Array.from({length:36},(_,i)=>{
+    const x0=Math.round(Math.sin(i*8)*((i*17)%89+30)),y0=(i*43)%160-82;
+    const shape=pink?'M0-5L1-1 4 0 1 1 0 5-1 1-4 0-1-1Z':'M-2 3L0-3 2-4 0 2Z';
+    return '<path transform="translate('+x0+' '+y0+') scale('+(0.3+i%5*.17)+')" fill="'+(i%3?accent:'#fff')+'" d="'+shape+'"/>';
+  }).join('');
+  const label=(t,a,b,size,ink,weight=700,spacing=0)=>'<text x="'+a+'" y="'+b+'" font-size="'+size+'" fill="'+ink+'" font-weight="'+weight+'" letter-spacing="'+spacing+'">'+esc(t)+'</text>';
+  const title=s.year+'   /   YEARLY GOAL';
+  const prefix=s.label+' since 1 Jan';
+  const reached=s.target&&s.actual>=s.target;
+  const left=Math.max(0,s.target-s.actual);
+  const weekly=Math.ceil(left*Math.min(s.days,7)/s.days);
+  const caption=!s.target?'':reached?(s.actual===s.target?'Goal reached!':yearlyFigure(s.actual-s.target)+' above goal'):
+    yearlyFigure(left)+' left';
+  const pace=!s.target?'':reached?'100% complete':yearlyFigure(weekly)+(s.days<7?' by 31 Dec':' / week');
+  const center=small?w-x:x+track;
+
+  const ticks=[25,50,75].map(k=>'<path stroke="'+colors[0]+'" stroke-width="3" d="M'+(x+track*k/100+1)+' '+ty+'l-3 10"/>').join('');
+  const price=yearlyFigure(s.actual), goal=s.target?'of '+yearlyFigure(s.target):'';
+  const svg=`<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" class="yg-display" aria-hidden="true" viewBox="0 0 ${w} ${h}" font-family="Arial, sans-serif">
+    <defs>
+      <linearGradient id="ygSky" x2="1" y2=".4"><stop stop-color="${colors[0]}"/><stop offset=".52" stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[1]}"/></linearGradient>
+      <radialGradient id="ygHalo"><stop stop-color="${colors[3]}"/><stop offset=".56" stop-color="${colors[2]}" stop-opacity=".92"/><stop offset="1" stop-color="${colors[2]}" stop-opacity="0"/></radialGradient>
+      <linearGradient id="ygSun" x2="0" y2="1"><stop stop-color="${colors[3]}"/><stop offset="1" stop-color="${colors[2]}"/></linearGradient>
+      <linearGradient id="ygShade"><stop stop-color="${colors[0]}"/><stop offset="1" stop-color="${colors[0]}" stop-opacity="0"/></linearGradient>
+      <linearGradient id="ygFloor" x2="0" y2="1"><stop stop-color="${colors[0]}" stop-opacity="0"/><stop offset="1" stop-color="${colors[0]}"/></linearGradient>
+      <linearGradient id="ygPower"><stop stop-color="${colors[4]}"/><stop offset=".72" stop-color="${accent}"/><stop offset="1" stop-color="#fff8cd"/></linearGradient>
+      <clipPath id="ygTrack"><rect x="${x}" y="${ty}" width="${track}" height="10" rx="5"/></clipPath>
+    </defs>
+    <rect width="${w}" height="${h}" fill="url(#ygSky)"/>
+    <g transform="translate(${cx} ${cy}) scale(${small?.87:w===530?1.15:1.4})">
+      <g id="ygZoom"><g>
+  <circle r="96" fill="url(#ygHalo)"/>
+  <circle r="52" fill="url(#ygSun)"/>
+  <path fill="#fffbef" opacity=".94" d="M15-57A49 49 0 1 0 50 14 44 44 0 1 1 15-57"/>
+  <path fill="#cc78c3" d="M-180 79V40q10-31 32-14 5-28 34-24 28-5 31 23 26-7 41 14T28 29Q40-1 70 10q13-22 36-12 13-26 40-18l40 100Z"/>
+  <path fill="#ffbbd4" d="M-164 80V44q35-28 49-9 4-26 27-21 19 0 26 28 20-12 32 5T38 48q8-22 39-20 4-28 29-23 21-23 45 6l31 69Z"/>
+  <path fill="#ffeadb" d="M-170 106V67q25-27 40-17 9-23 33-20 20 1 23 25 29-14 39 1 12-20 23-6 29-15 52 6 5-20 24-15 13-17 35-11 17-22 43-8l49 92Z"/>
+  <g id="ygCharge" fill="none" stroke="#fff6af">
+    <circle r="60" stroke-width="1.25"/><circle r="56" stroke-dasharray="1 3" stroke-width="2"/>
+    <path d="M0-67L38 0 0 67-38 0Z M-65 0L0-34 65 0 0 34Z"/>
+    <path stroke-width="2" d="M0-60l60 60L0 60-60 0Z"/>
+  </g>
+  <g id="ygBolts" fill="#fff4b5"><path d="M0-82L3-66 13-62 3-59 0-43-3-59-13-62-3-66Z M61 8l4 13 8 3-8 3-4 13-4-13-8-3 8-3Z M-55-53l4 13 8 3-8 3-4 13-4-13-8-3 8-3Z"/></g>
+  <g id="ygHero">
+    <g stroke="#ea779c" stroke-linejoin="round" stroke-width="1.6" fill="#fffdf8">
+      <path id="ygWing" d="M-22 5Q-36-12-47-12T-79-32q-3 21 20 30l-14-1q6 15 29 15l-11 4q20 12 33-1Z"/>
+      <use xlink:href="#ygWing" transform="scale(-1 1)"/>
+    </g>
+    <path fill="#ffdf8e" stroke="#fffce3" stroke-width="3" d="M0 41C-72-1-23-51 0-22 27-52 70-1 0 41Z"/>
+    <path fill="#ef397e" stroke="#be347b" stroke-width="1.7" d="M0 33C-62-8-17-42 0-14 18-43 61-8 0 33Z"/>
+    <path fill="#ff90b5" d="M-28-9l8-12 13 3 7 6 9-8 12-1 7 12L14-3 0-9-14-3Z"/>
+    <path fill="#be2673" d="M-27-1l13-2L0 32Z M28-1L14-3 0 32Z"/>
+    <path fill="#ff638e" d="M0-9L14-3 0 21-14-3Z"/>
+    <path fill="#ffecb1" stroke="#c78160" stroke-width=".9" d="M-13-34l-5-15 12 6 6-14 6 14 12-6-5 15Z"/>
+    <path fill="#fff" d="M-20-24l2 8 8 2-8 2-2 9-2-9-8-2 8-2ZM5-9l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z"/>
+    <path fill="#fff6af" stroke="#ec9c66" d="M0 38l5 10-5 9-5-9Z"/>
+  </g>
+</g>
+</g>
+      <g id="ygSpeed" fill="#fff1b5" opacity="0">${pts}</g>
+      <g id="ygDust">${particles}</g>
+      <circle id="ygRing" r="40" opacity="0" stroke="#fff7c1" stroke-width="2" fill="none"/>
+    </g>
+    <rect width="${cx-(small?124:189)}" height="${h}" fill="${colors[0]}"/>
+    <rect x="${cx-(small?125:190)}" width="${small?100:165}" height="${h}" fill="url(#ygShade)"/>
+
+    ${small?'<rect y="112" width="360" height="45" fill="url(#ygFloor)"/><rect y="157" width="360" height="59" fill="'+colors[0]+'"/>':''}
+    <g transform="translate(${x} 19)" fill="${accent}"><path d="M4 0h4l-4 11H0ZM11 0h4l-4 11H7ZM18 0h4l-4 11h-4Z"/></g>
+    ${label(title,x+30,29,11,accent,800,1.45)}
+    <g transform="translate(${w-28} 26)">
+      <circle r="16" fill="${colors[0]}" fill-opacity=".72" stroke="#fff" stroke-opacity=".42"/>
+      <path d="M-6 6l1-4 8-8 3 3-8 8Z M1-4l3 3" stroke="#fff" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
+    </g>
+    ${label(prefix,x,small?56:55,12,soft,500)}
+    <text id="ygNumber" x="${x}" y="${small?91:95}" font-weight="800" font-size="${Math.min(font,maxText/(price.length*.56))}" letter-spacing="-1.2" fill="${fill}">${esc(price)}</text>
+    ${label(goal,x,small?112:116,Math.min(14,maxText/Math.max(1,goal.length*.56)),soft,600)}
+    ${small&&s.target?'<rect x="272" y="126" width="73" height="23" rx="9" fill="'+colors[0]+'" fill-opacity=".58"/>':''}
+    <g text-anchor="end"><text id="ygPct" x="${center}" y="${ty-9}" fill="${fill}" font-size="15" font-weight="800"></text></g>
+    <g opacity="${s.target?1:0}"><g clip-path="url(#ygTrack)">
+      <rect x="${x}" y="${ty}" width="${track}" height="10" fill="#ffffff" fill-opacity=".16"/>
+      <rect id="ygFill" x="${x}" y="${ty}" height="10" rx="5" fill="url(#ygPower)"/>
+      ${ticks}
+    </g>
+    <g id="ygTip"><circle r="16" fill="url(#ygHalo)" opacity=".7"/><path fill="#fff" d="M0-9L2-2 8 0 2 2 0 9-2 2-8 0-2-2Z"/></g>
+    ${label(caption,x,ty+34,Math.min(13,track*.49/(caption.length*.57)),fill,700)}
+    <g text-anchor="end">${label(pace,center,ty+34,Math.min(13,track*.5/Math.max(1,pace.length*.57)),soft,500)}</g>
+    </g>
+    <g id="ygSlash" opacity="0" transform="translate(0 0)">
+      <path d="M-80 0L150-9 198-5 152 0Z" fill="${accent}"/>
+      <path d="M-120 4L200-6 45 5Z" fill="#fff"/>
+      <path d="M-40 12L140 2 91 9Z" fill="${accent}"/>
+    </g>
+    <g id="ygFinish" opacity="0">${Array.from({length:30},(_,i)=>{
+      const xpos=(i*73)%w,ypos=(i*89)%(h+70)-30;
+      return '<path transform="translate('+xpos+' '+ypos+') rotate('+(i*41)+')" fill="'+[accent,colors[4],fill][i%3]+'" d="'+(i%3?'M-1-4h3v8h-3Z':'M0-7L2-2 6 0 2 2 0 7-2 2-6 0-2-2Z')+'"/>';
+    }).join('')}</g>
+    <g id="ygMedal" opacity="0">
+      <path d="M-105-17H105L93 17H-112Z" fill="${colors[0]}" stroke="${accent}" stroke-width="1.3"/>
+      <path fill="${accent}" d="M-113-17h4l-9 34h-4ZM110-17h4l-12 34h-4Z"/>
+      <text id="ygCallout" text-anchor="middle" y="5" fill="${accent}" font-style="italic" font-size="14" font-weight="900" letter-spacing=".65"></text>
+    </g>
+  </svg>`;
+  return {svg,w,h,x,ty,track,cx,cy,font,maxText,pink};
+}
+
+// The same timeline drives the card and its replay. Values are integer pence.
+function yearlyFrame(s,layout,prior,ms,paint){
+  const {w,x,ty,track,cx,cy,font,maxText,pink}=layout;
+  const clamp=n=>Math.max(0,Math.min(1,n));
+  const same=prior&&prior.year===s.year&&prior.label===s.label;
+  const old=same?prior.actual:s.actual;
+  const start=same?yearlyPercent(old,prior.target):0, end=yearlyPercent(s.actual,s.target);
+  const step=Math.floor(end/25),milestone=same&&s.target===prior.target&&step>Math.floor(start/25);
+  const gain=s.actual-old,positive=gain>0,finale=milestone&&step===4;
+  const power=finale?1.24:1;
+  const intensity=!prior?.target||milestone||prior.target!==s.target||!same?1:gain<0?0.15:0.76;
+  const charge=clamp(ms/490),release=clamp((ms-490)/800);
+  const blast=Math.sin(Math.PI*Math.pow(release,.68))*intensity*power;
+  const t=1-Math.pow(1-clamp((ms-390)/650),3);
+  const pct=start+(end-start)*t;
+  const whole=old%100===0&&s.actual%100===0;
+  const interpolated=old+(s.actual-old)*t;
+  const now=yearlyFigure(whole?Math.round(interpolated/100)*100:Math.round(interpolated));
+  const num=Math.min(font,maxText/(now.length*.56));
+  const percentage=pct>0&&pct<.1?'<0.1%':Math.floor(pct*10)/10+'%';
+  const shift=(ms<490?charge*charge:0)*(gain<0?0:.028);
+  paint('ygNumber',{'font-size':num*(1+blast*.065)},now);
+  paint('ygFill',{width:track*pct/100});
+  paint('ygTip',{transform:'translate('+(x+track*pct/100)+' '+(ty+5)+') scale('+(1+blast*.8)+')',opacity:pct>0?1:0});
+  paint('ygPct',{},s.target?percentage:'');
+  paint('ygZoom',{transform:'scale('+(1-shift*2+blast*.13)+')'});
+  paint('ygCharge',{opacity:.48+blast*.5+charge*(1-release)*.32,transform:'scale('+(1-shift*6+blast*.25)+')'});
+  paint('ygHero',{transform:pink?'translate(0 '+(-5*blast)+') rotate('+(-6*blast)+')':'translate('+Math.sin(ms*.07)*shift*40+' 0)'});
+  paint('ygBolts',{opacity:.35+.65*blast,transform:'scale('+(1+blast*.3)+')'});
+  paint('ygSpeed',{opacity:blast*.82,transform:'scale('+(1.22-.61*charge+release*1.2)+')'});
+  paint('ygRing',{opacity:(1-release)*blast,transform:'scale('+(0.35+release*3)+')'});
+  paint('ygDust',{opacity:.6+.4*blast,transform:'scale('+(1+blast*.38)+') rotate('+((ms/2000-1)*12)+')'});
+  const badge=milestone?(step===4?'GOAL REACHED':step*25+'% MILESTONE'):
+    gain?(positive?'+':'−')+yearlyFigure(Math.abs(gain)):prior?.target?'GOAL UPDATED':'GOAL SET';
+  const reveal=clamp((ms-(milestone?1060:650))/180),fade=clamp((ms-1830)/370);
+  const shower=clamp((ms-930)/1270);
+  const strike=clamp((ms-515)/370);
+  paint('ygSlash',{opacity:Math.sin(Math.PI*strike)*intensity,transform:'translate('+(-170+strike*(w+360))+' '+(ty+13-strike*21)+') rotate(-3)'});
+  paint('ygFinish',{opacity:finale?Math.sin(Math.PI*shower):0,transform:'translate('+(20*shower)+' '+(-110+shower*220)+')'});
+  paint('ygMedal',{opacity:prior?reveal-fade:0,transform:'translate('+(cx-(w===360?21:20)+(1-reveal)*90-fade*45)+' '+(cy+(w===360?23:39))+') rotate(-5) scale('+(w===360?.76:1)+')'});
+  paint('ygCallout',{'font-size':Math.min(14,174/(badge.length*.71))},badge);
+}
+
+function yearlyGoalPanel(sold,today){
+  const s=yearlyGoalStats(sold,today);
+  const {year,target,actual,label}=s, revenue=label==='Revenue';
+  const title=target?'Edit goal':'Set goal';
+  const summary=year+' · '+label+' since 1 Jan · '+yearlyFigure(actual)+(target?' of '+yearlyFigure(target):'');
+  return `<section class="yg" data-year="${year}" data-stats="${esc(JSON.stringify(s))}" aria-label="Yearly goal">
+    <div class="yg-card">
+      <div class="yg-stage" role="img" aria-label="${esc(summary)}"></div>
+      <button id="yearGoalEdit" type="button" aria-label="${title}" title="${title}" aria-expanded="false" aria-controls="yearGoalForm"></button>
+      ${target?'':'<button class="yg-set primary" type="button">Set goal ↗</button>'}
     </div>
-    <button id="yearGoalEdit" type="button" class="${target?'':'primary'}" aria-expanded="false" aria-controls="yearGoalForm">${target?'Edit goal':'Set goal'} ↗</button>
     <form id="yearGoalForm" hidden>
       <label>Track<select name="metric" data-custom-select="native"><option value="profit">Net profit</option><option value="revenue" ${revenue?'selected':''}>Revenue</option></select></label>
       <label>${year} target (£)<input type="number" name="amount" min="0.01" max="999999999.99" step="0.01" required inputmode="decimal" value="${target?target/100:''}"></label>
@@ -5655,23 +5765,97 @@ function bindYearlyGoal(){
     db.settings.yearlyGoals={...db.settings.yearlyGoals,[year]:{metric,pence}};
     if(save()!==false)document.getElementById('yearGoalEdit')?.focus({preventScroll:true});
   };
-  const previous=bindYearlyGoal.last;
-  const current=year+':'+panel.querySelector('.yg-body').textContent;
-  bindYearlyGoal.last=current;
-  if(previous===current)panel.classList.add('yg-still');
-  const won=panel.classList.contains('yg-won');
-  const celebrate=won&&bindYearlyGoal.wonYear!==year;
-  bindYearlyGoal.wonYear=won?year:null;
-  if(celebrate&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
-    for(let i=0;i<24;i++){
-      const piece=document.createElement('span');
-      piece.className='yg-confetti';
-      piece.style.left=(i+0.5)*100/24+'%';
-      panel.append(piece);
-      piece.animate([{transform:'translateY(-10px)'},{transform:'translate(18px,240px) rotate(400deg)'}],
-        {duration:1150+i%5*130,delay:i%7*70}).onfinish=()=>piece.remove();
+  const stage=panel.querySelector('.yg-stage'),s=JSON.parse(panel.dataset.stats);
+  const set=panel.querySelector('.yg-set');
+  if(set)set.onclick=edit.onclick;
+  const last=bindYearlyGoal.last;
+  const changed=!last||last.year!==year||last.target!==s.target||last.actual!==s.actual||last.label!==s.label;
+  if(!s.target)bindYearlyGoal.last=s;
+  bindYearlyGoal.stop?.();
+  let layout,frame,observer;
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let started=false;
+  const draw=()=>{
+    cancelAnimationFrame(frame);
+    const width=stage.clientWidth;
+    layout=yearlyStage(s,width);
+    const doc=new DOMParser().parseFromString(layout.svg,'image/svg+xml');
+    stage.replaceChildren(document.importNode(doc.documentElement,true));
+    const nodes=new Map([...stage.querySelectorAll('[id]')].map(el=>[el.id,el]));
+    const paint=(id,attrs,value)=>{
+      const el=nodes.get(id);
+      for(const [key,val] of Object.entries(attrs))el.setAttribute(key,val);
+      if(value!==undefined&&el.textContent!==value)el.textContent=value;
+    };
+    const show=ms=>yearlyFrame(s,layout,last,ms,paint);
+    if(started||!changed||reduce||!s.target){
+      bindYearlyGoal.last=s;
+      show(2200);
+      return;
+    }
+    show(0);
+    const run=()=>{
+      started=true;
+      bindYearlyGoal.last=s;
+      const start=performance.now();
+      const tick=now=>{
+        if(!panel.isConnected)return;
+        const ms=Math.min(2200,Math.max(0,now-start));
+        show(ms);
+        if(ms<2200)frame=requestAnimationFrame(tick);
+      };
+      frame=requestAnimationFrame(tick);
+    };
+    observer?.disconnect();
+    observer=new IntersectionObserver(entries=>{
+      if(entries.some(e=>e.isIntersecting&&e.intersectionRatio>=.35)){observer.disconnect();run()}
+    },{threshold:.35});
+    observer.observe(stage);
+  };
+  draw();
+  const resize=new ResizeObserver(()=>{
+    const width=stage.clientWidth;
+    if((width<500?360:width<660?530:720)!==layout.w)draw();
+  });
+  resize.observe(stage);
+  bindYearlyGoal.stop=()=>{cancelAnimationFrame(frame);resize.disconnect();observer?.disconnect()};
+}
+
+// Show a short, non-blocking update after a committed change outside the card.
+function yearlySaveEffect(previous,next,options){
+  if(!previous||!next||options?.skipUndo||options?.render===false)return;
+  const today=dateNow(),year=today.slice(0,4),goal=next.settings.yearlyGoals?.[year];
+  const before=previous.settings.yearlyGoals?.[year];
+  let notice='',type='saved';
+  if(goal?.pence&&goal.pence===before?.pence&&goal.metric===before.metric){
+    const stats=data=>yearlyGoalStats(dashboardRecognisedOrders(data.orders),today,data);
+    const a=stats(previous),b=stats(next),delta=b.actual-a.actual;
+    if(delta){
+      const panel=document.querySelector('.yg-stage')?.getBoundingClientRect();
+      if(panel&&panel.top>=0&&panel.bottom<=window.innerHeight)return;
+      const start=yearlyPercent(a.actual,a.target),end=yearlyPercent(b.actual,b.target);
+      const tier=Math.floor(end/25);
+      type=delta<0?'down':tier>Math.floor(start/25)?'level':'up';
+      const title=type==='level'?(tier===4?'Goal reached':tier*25+'% milestone'):b.label;
+      notice=title+'  '+(delta<0?'−':'+')+yearlyFigure(Math.abs(delta));
     }
   }
+  if(!notice&&!options?.quiet){
+    for(const [key,label] of [['orders','Sale'],['inventory','Stock'],['expenses','Expense'],['incomingOrders','Order'],['drafts','Draft'],['wholesaleBundles','Bundle']]){
+      const a=previous[key]||[],b=next[key]||[];
+      if(a.length!==b.length){notice=label+(b.length>a.length?' added':' removed');break}
+      if(JSON.stringify(a)!==JSON.stringify(b)){notice=label+' updated';break}
+    }
+  }
+  if(!notice)return;
+  document.getElementById('yearlySaveEffect')?.remove();
+  const effect=document.createElement('div');
+  effect.id='yearlySaveEffect';
+  effect.setAttribute('role','status');
+  effect.dataset.type=type;
+  effect.textContent=notice;
+  document.body.append(effect);
+  setTimeout(()=>effect.remove(),1900);
 }
 
 function dashboardPage(){
